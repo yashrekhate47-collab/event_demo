@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AR Event | Birthday & Engagement Decoration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#14231f;
+    --night-soft:#1c2f29;
+    --cream:#fbf5e9;
+    --cream-dim:#e7dcc3;
+    --marigold:#e2a53c;
+    --marigold-bright:#f2bd5c;
+    --berry:#b8465e;
+    --sage:#5c8a72;
+    --line:rgba(251,245,233,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--night);
+    color:var(--cream);
+    font-family:'Manrope', sans-serif;
+    font-weight:400;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Fraunces', serif;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+
+  /* ---------- Garland / bunting motif (signature element) ---------- */
+  .garland{position:relative;}
+  .garland::before,
+  .garland::after{
+    content:"";
+    position:absolute; left:0; right:0; height:22px;
+    background-image:
+      linear-gradient(135deg, var(--marigold) 0 50%, transparent 0),
+      linear-gradient(-135deg, var(--berry) 0 50%, transparent 0),
+      linear-gradient(135deg, var(--sage) 0 50%, transparent 0);
+    background-size: 54px 20px, 54px 20px, 54px 20px;
+    background-position: 0 0, 18px 0, 36px 0;
+    background-repeat: repeat-x;
+    opacity:0.9;
+    z-index:3;
+  }
+  .garland::before{top:-11px;}
+  .garland::after{bottom:-11px; transform:scaleY(-1);}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 6%;
+    background:linear-gradient(180deg, rgba(20,35,31,0.92), rgba(20,35,31,0));
+    transition:background .3s;
+  }
+  .logo{font-family:'Fraunces',serif; font-size:1.4rem; letter-spacing:0.3px; font-weight:600;}
+  .logo span{color:var(--marigold-bright);}
+  nav ul{list-style:none; display:flex; gap:32px;}
+  nav a{font-size:0.82rem; letter-spacing:1px; text-transform:uppercase; color:var(--cream-dim); transition:color .25s;}
+  nav a:hover{color:var(--marigold-bright);}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .nav-toggle span{width:24px; height:2px; background:var(--cream);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    height:100vh; min-height:660px;
+    position:relative;
+    display:flex; align-items:flex-end;
+    background:
+      linear-gradient(180deg, rgba(20,35,31,0.2) 0%, rgba(20,35,31,0.6) 55%, var(--night) 100%),
+      url('https://picsum.photos/seed/areventhero1/1600/1000') center/cover no-repeat;
+  }
+  .hero-inner{padding:0 6% 90px; max-width:900px;}
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:12px;
+    color:var(--marigold-bright); letter-spacing:3px; font-size:0.78rem;
+    text-transform:uppercase; margin-bottom:18px;
+  }
+  .hero-eyebrow::before{content:""; width:36px; height:1px; background:var(--marigold-bright); display:inline-block;}
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    line-height:1.08; font-weight:600;
+    text-shadow:0 4px 30px rgba(0,0,0,0.5);
+  }
+  .hero h1 em{font-style:italic; color:var(--marigold-bright);}
+  .hero p{margin-top:22px; max-width:480px; color:var(--cream-dim); font-size:1.02rem; line-height:1.7;}
+  .hero-cta{margin-top:36px; display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 30px; font-size:0.85rem; font-weight:600; letter-spacing:0.5px;
+    border-radius:40px; transition:all .25s; cursor:pointer; border:2px solid transparent;
+  }
+  .btn-solid{background:var(--marigold); color:var(--night);}
+  .btn-solid:hover{background:var(--marigold-bright); transform:translateY(-2px);}
+  .btn-outline{border-color:var(--line); color:var(--cream);}
+  .btn-outline:hover{border-color:var(--marigold); color:var(--marigold-bright);}
+
+  /* ---------- Section shells ---------- */
+  section{padding:120px 6%;}
+  .section-head{max-width:640px; margin:0 auto 56px; text-align:center;}
+  .eyebrow{color:var(--marigold-bright); letter-spacing:2.5px; font-size:0.75rem; text-transform:uppercase; margin-bottom:14px; display:block;}
+  .section-head h2{font-size:clamp(2rem,4vw,3rem); font-weight:600;}
+  .section-head p{color:var(--cream-dim); margin-top:16px; font-size:1rem; line-height:1.7;}
+
+  /* ---------- Services ---------- */
+  .services{max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .svc{background:var(--night-soft); border-radius:16px; padding:30px 26px; border:1px solid var(--line); transition:all .25s;}
+  .svc:hover{border-color:var(--marigold); transform:translateY(-4px);}
+  .svc h3{font-size:1.25rem; margin-bottom:10px; font-weight:600;}
+  .svc p{color:var(--cream-dim); font-size:0.92rem; line-height:1.6;}
+
+  /* ---------- Category filter ---------- */
+  .filters{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:48px;}
+  .filter-btn{
+    padding:10px 22px; font-size:0.78rem; letter-spacing:1px; text-transform:uppercase;
+    border:1px solid var(--line); border-radius:30px; background:transparent; color:var(--cream-dim);
+    cursor:pointer; transition:all .25s;
+  }
+  .filter-btn:hover{border-color:var(--marigold); color:var(--marigold-bright);}
+  .filter-btn.active{background:var(--marigold); border-color:var(--marigold); color:var(--night); font-weight:600;}
+
+  /* ---------- Gallery grid ---------- */
+  .gallery{display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:170px; gap:14px; max-width:1300px; margin:0 auto;}
+  .g-item{position:relative; overflow:hidden; border-radius:12px; cursor:pointer; background:var(--night-soft);}
+  .g-item img{width:100%; height:100%; object-fit:cover; transition:transform .6s ease;}
+  .g-item:hover img{transform:scale(1.08);}
+  .g-item .g-tag{
+    position:absolute; bottom:0; left:0; right:0; padding:16px;
+    background:linear-gradient(0deg, rgba(20,35,31,0.88), transparent);
+    font-size:0.74rem; letter-spacing:0.6px; color:var(--marigold-bright); font-weight:600;
+    opacity:0; transform:translateY(8px); transition:all .3s;
+  }
+  .g-item:hover .g-tag{opacity:1; transform:translateY(0);}
+  .g-item.tall{grid-row:span 2;}
+  .g-item.wide{grid-column:span 2;}
+
+  .gallery-note{text-align:center; margin-top:42px; color:var(--cream-dim); font-size:0.9rem;}
+  .gallery-note a{color:var(--marigold-bright); border-bottom:1px solid var(--marigold-bright); padding-bottom:2px; font-weight:600;}
+
+  /* ---------- Video cards ---------- */
+  .g-item.g-video{background:#000;}
+  .g-item.g-video video{width:100%; height:100%; object-fit:cover;}
+  .play-badge{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:56px; height:56px; border-radius:50%;
+    background:rgba(20,35,31,0.55); border:1.5px solid var(--marigold-bright);
+    display:flex; align-items:center; justify-content:center;
+    backdrop-filter:blur(2px); transition:all .25s; z-index:2;
+  }
+  .g-item.g-video:hover .play-badge{background:var(--marigold); border-color:var(--marigold);}
+  .play-badge svg{margin-left:3px;}
+  .video-tag-icon{
+    position:absolute; top:10px; right:10px; z-index:2;
+    background:rgba(20,35,31,0.7); color:var(--marigold-bright);
+    font-size:0.66rem; font-weight:600; letter-spacing:0.5px;
+    padding:4px 9px; border-radius:20px; border:1px solid var(--line);
+  }
+
+  /* ---------- External link cards ---------- */
+  .g-item.g-external{cursor:pointer;}
+  .g-item.g-external img{filter:brightness(0.78);}
+  .ext-badge{
+    position:absolute; top:10px; right:10px; z-index:2;
+    display:flex; align-items:center; gap:6px;
+    font-size:0.66rem; font-weight:600; letter-spacing:0.5px; text-transform:uppercase;
+    padding:5px 10px; border-radius:20px; border:1px solid var(--line);
+    background:rgba(20,35,31,0.75);
+  }
+  .ext-badge.youtube{color:#f0857d;}
+  .ext-badge.instagram{color:#e8a9c0;}
+  .g-item.g-external .play-badge{width:50px; height:50px;}
+
+  /* ---------- Packages ---------- */
+  .packages{max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .pkg{background:var(--night-soft); border-radius:16px; padding:32px 26px; border:1px solid var(--line); transition:all .25s; position:relative;}
+  .pkg:hover{border-color:var(--marigold); transform:translateY(-4px);}
+  .pkg.featured{border-color:var(--marigold);}
+  .pkg-badge{
+    position:absolute; top:-12px; right:26px; background:var(--marigold); color:var(--night);
+    font-size:0.68rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase;
+    padding:5px 12px; border-radius:20px;
+  }
+  .pkg h3{font-size:1.3rem; margin-bottom:6px; font-weight:600;}
+  .pkg .pkg-tag{font-size:0.75rem; font-weight:700; color:var(--sage); text-transform:uppercase; letter-spacing:0.5px;}
+  .pkg ul{list-style:none; margin-top:18px;}
+  .pkg li{padding:8px 0; font-size:0.92rem; color:var(--cream-dim); border-top:1px solid var(--line);}
+  .pkg li:first-child{border-top:none;}
+
+  /* ---------- About / signature strip ---------- */
+  .about{background:var(--night-soft); display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+  .about-img{position:relative; padding:20px 0;}
+  .about-img img{border-radius:16px;}
+  .stat-row{display:flex; gap:38px; margin-top:32px;}
+  .stat h3{font-size:2.1rem; color:var(--marigold-bright); font-weight:700;}
+  .stat span{font-size:0.74rem; letter-spacing:1px; text-transform:uppercase; color:var(--cream-dim);}
+  .about-copy p{color:var(--cream-dim); line-height:1.85; font-size:1rem; margin-bottom:16px;}
+
+  /* ---------- Process ---------- */
+  .process{max-width:1000px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  .p-step{text-align:center;}
+  .p-num{
+    width:52px; height:52px; border-radius:50%; background:var(--night-soft); border:1px solid var(--marigold);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 16px;
+    font-family:'Fraunces',serif; font-weight:600; color:var(--marigold-bright);
+  }
+  .p-step h3{font-size:1.05rem; margin-bottom:8px; font-weight:600;}
+  .p-step p{font-size:0.88rem; color:var(--cream-dim); line-height:1.6;}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{position:fixed; inset:0; background:rgba(10,17,15,0.96); z-index:100; display:none; align-items:center; justify-content:center; padding:5%;}
+  .lightbox.active{display:flex;}
+  .lightbox img{max-height:88vh; max-width:88vw; border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,0.6);}
+  .lightbox-close{position:absolute; top:28px; right:5%; font-size:1.6rem; color:var(--cream); cursor:pointer; background:none; border:none; line-height:1;}
+
+  /* ---------- CTA / contact ---------- */
+  .cta-section{
+    text-align:center;
+    background:
+      linear-gradient(180deg, rgba(20,35,31,0.7), rgba(20,35,31,0.88)),
+      url('https://picsum.photos/seed/areventcta9/1600/700') center/cover;
+    border-radius:28px; margin:0 6%; width:auto;
+  }
+  .cta-section h2{font-size:clamp(2rem,5vw,3.2rem); font-weight:600; max-width:700px; margin:0 auto 20px;}
+  .cta-section p{color:var(--cream-dim); max-width:520px; margin:0 auto 34px; line-height:1.7;}
+
+  footer{padding:36px 6%; text-align:center; border-top:1px solid var(--line); color:var(--cream-dim); font-size:0.8rem; letter-spacing:0.3px;}
+  footer span{color:var(--marigold-bright);}
+
+  .float-wa{
+    position:fixed; bottom:26px; right:26px; z-index:60;
+    width:58px; height:58px; border-radius:50%;
+    background:#25D366; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,0.4); transition:transform .25s;
+  }
+  .float-wa:hover{transform:scale(1.08);}
+
+  @media (max-width:900px){
+    nav ul{display:none;}
+    .nav-toggle{display:flex;}
+    .services{grid-template-columns:1fr 1fr;}
+    .gallery{grid-template-columns:repeat(2,1fr); grid-auto-rows:150px;}
+    .about{grid-template-columns:1fr;}
+    .packages{grid-template-columns:1fr;}
+    .process{grid-template-columns:1fr 1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important; scroll-behavior:auto !important;} }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="logo">AR <span>EVENT</span></div>
+  <nav>
+    <ul>
+      <li><a href="#gallery">Our Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#contact">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Decoration &amp; Event Management — Jarud, Pune</div>
+    <h1>We turn empty rooms into <em>full celebrations</em></h1>
+    <p>Balloon decor, stage setups, and theme styling for birthdays, engagements, roka, and every occasion worth decorating for.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-solid">Book Your Event</a>
+      <a href="#gallery" class="btn btn-outline">See Our Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-head">
+    <span class="eyebrow">What We Do</span>
+    <h2>Decor for every kind of celebration</h2>
+    <p>From a small balloon backdrop to a full-stage engagement setup — we handle the design, the setup, and the takedown.</p>
+  </div>
+  <div class="services">
+    <div class="svc">
+      <h3>Birthday Decor</h3>
+      <p>Theme backdrops, balloon arches, cake tables, and photo corners for kids' and adult birthdays alike.</p>
+    </div>
+    <div class="svc">
+      <h3>Engagement &amp; Roka Setup</h3>
+      <p>Stage backdrops, floral arrangements, and seating decor for ring ceremonies and roka functions.</p>
+    </div>
+    <div class="svc">
+      <h3>Balloon Decoration</h3>
+      <p>Arches, garlands, walls, and ceiling installs in colours matched to your theme.</p>
+    </div>
+    <div class="svc">
+      <h3>Stage &amp; Backdrop</h3>
+      <p>Custom stage design with drapery, lighting, and name/monogram displays.</p>
+    </div>
+    <div class="svc">
+      <h3>Theme Styling</h3>
+      <p>Full theme execution — props, signage, table settings — built around your idea.</p>
+    </div>
+    <div class="svc">
+      <h3>Lighting &amp; Ambience</h3>
+      <p>String lights, uplighting, and fairy-light installs to set the mood after sunset.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-head">
+    <span class="eyebrow">Our Work</span>
+    <h2>Setups from recent events</h2>
+    <p>A small selection — full event albums are shared with clients after booking.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="birthday">Birthday</button>
+    <button class="filter-btn" data-filter="engagement">Engagement</button>
+    <button class="filter-btn" data-filter="balloon">Balloon Decor</button>
+    <button class="filter-btn" data-filter="stage">Stage Setup</button>
+    <button class="filter-btn" data-filter="film">Reels</button>
+  </div>
+
+  <div class="gallery garland" id="galleryGrid">
+    <div class="g-item wide" data-cat="engagement"><img src="https://picsum.photos/seed/sd1/800/500" alt=""><div class="g-tag">Engagement · Stage Backdrop</div></div>
+    <div class="g-item" data-cat="balloon"><img src="https://picsum.photos/seed/sd2/500/500" alt=""><div class="g-tag">Balloon Arch</div></div>
+    <div class="g-item tall" data-cat="birthday"><img src="https://picsum.photos/seed/sd3/500/900" alt=""><div class="g-tag">Birthday Theme Setup</div></div>
+    <div class="g-item g-video tall" data-cat="film" data-video="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
+      <video muted loop playsinline poster="https://picsum.photos/seed/sdv1/500/900"><source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4"></video>
+      <div class="play-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fbf5e9"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="video-tag-icon">▶ Reel</div>
+      <div class="g-tag">Setup Timelapse</div>
+    </div>
+    <div class="g-item" data-cat="stage"><img src="https://picsum.photos/seed/sd4/500/500" alt=""><div class="g-tag">Stage Decor</div></div>
+    <div class="g-item" data-cat="birthday"><img src="https://picsum.photos/seed/sd5/500/500" alt=""><div class="g-tag">Cake Table Styling</div></div>
+    <div class="g-item wide" data-cat="engagement"><img src="https://picsum.photos/seed/sd6/800/500" alt=""><div class="g-tag">Roka · Floral Backdrop</div></div>
+    <div class="g-item" data-cat="balloon"><img src="https://picsum.photos/seed/sd7/500/500" alt=""><div class="g-tag">Balloon Ceiling</div></div>
+    <div class="g-item g-video" data-cat="film" data-video="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
+      <video muted loop playsinline poster="https://picsum.photos/seed/sdv2/500/500"><source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4"></video>
+      <div class="play-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fbf5e9"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="video-tag-icon">▶ Reel</div>
+      <div class="g-tag">Stage Reveal</div>
+    </div>
+    <div class="g-item" data-cat="stage"><img src="https://picsum.photos/seed/sd8/500/500" alt=""><div class="g-tag">Name Monogram</div></div>
+    <div class="g-item g-external" data-cat="film" data-link="https://www.youtube.com/@yourchannelname" data-platform="YouTube">
+      <img src="https://picsum.photos/seed/sdyt1/500/500" alt="">
+      <div class="ext-badge youtube">▶ YouTube</div>
+      <div class="play-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fbf5e9"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="g-tag">Full Setup Video — Watch on YouTube</div>
+    </div>
+    <div class="g-item g-external" data-cat="film" data-link="https://www.instagram.com/reel/yourreelid/" data-platform="Instagram">
+      <img src="https://picsum.photos/seed/sdig1/500/500" alt="">
+      <div class="ext-badge instagram">◎ Instagram</div>
+      <div class="play-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fbf5e9"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="g-tag">Decor Reel — Watch on Instagram</div>
+    </div>
+  </div>
+
+  <p class="gallery-note">Liked a setup? <a href="#contact">Message us on WhatsApp</a> and we'll send more photos.<br>
+  <span style="font-size:0.8rem; opacity:0.75;">Clips play right here · full videos open on YouTube / Instagram</span></p>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img id="lightboxImg" src="" alt="Full view">
+  <video id="lightboxVideo" controls autoplay style="display:none; max-height:88vh; max-width:88vw; border-radius:12px;"></video>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img">
+    <img src="https://picsum.photos/seed/areventabout/700/850" alt="Decor team at work">
+  </div>
+  <div class="about-copy">
+    <span class="eyebrow">About Us</span>
+    <h2 class="display" style="font-size:2.1rem; margin-bottom:16px;">AR Event</h2>
+    <p>We're a small decor team based in Jarud, working across birthdays, engagements, roka, and family functions — from a simple balloon backdrop to a full stage design.</p>
+    <p>We handle everything on-site: setup, styling, and takedown, so you only need to show up and enjoy the event.</p>
+    <div class="stat-row">
+      <div class="stat"><h3>300+</h3><span>Events Decorated</span></div>
+      <div class="stat"><h3>4.8★</h3><span>Client Rating</span></div>
+      <div class="stat"><h3>Same-day</h3><span>Setup Available</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-head">
+    <span class="eyebrow">How It Works</span>
+    <h2>Booking is simple</h2>
+    <p>Four steps from first message to a decorated venue.</p>
+  </div>
+  <div class="process">
+    <div class="p-step">
+      <div class="p-num">1</div>
+      <h3>Share details</h3>
+      <p>Tell us the date, venue, and occasion on WhatsApp.</p>
+    </div>
+    <div class="p-step">
+      <div class="p-num">2</div>
+      <h3>Pick a theme</h3>
+      <p>We share design options and a package that fits your budget.</p>
+    </div>
+    <div class="p-step">
+      <div class="p-num">3</div>
+      <h3>We set up</h3>
+      <p>Our team arrives early and builds the full setup before guests arrive.</p>
+    </div>
+    <div class="p-step">
+      <div class="p-num">4</div>
+      <h3>You celebrate</h3>
+      <p>Enjoy the event — we handle the takedown afterwards.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="section-head">
+    <span class="eyebrow">Packages</span>
+    <h2>Pick what fits your event</h2>
+    <p>Simple pricing to start — every package can be customised further.</p>
+  </div>
+  <div class="packages">
+    <div class="pkg">
+      <span class="pkg-tag">Simple</span>
+      <h3>Balloon Basic</h3>
+      <ul>
+        <li>Balloon arch or backdrop</li>
+        <li>Cake table styling</li>
+        <li>Basic photo corner</li>
+        <li>Same-day setup</li>
+      </ul>
+    </div>
+    <div class="pkg featured">
+      <span class="pkg-badge">Most Booked</span>
+      <span class="pkg-tag">Complete</span>
+      <h3>Full Theme Setup</h3>
+      <ul>
+        <li>Full stage or wall backdrop</li>
+        <li>Theme props &amp; signage</li>
+        <li>Balloon &amp; floral mix</li>
+        <li>Lighting included</li>
+        <li>On-site styling team</li>
+      </ul>
+    </div>
+    <div class="pkg">
+      <span class="pkg-tag">Premium</span>
+      <h3>Grand Celebration</h3>
+      <ul>
+        <li>Custom stage design</li>
+        <li>Name monogram &amp; drapery</li>
+        <li>Full venue lighting</li>
+        <li>Entry gate decor</li>
+        <li>Dedicated event coordinator</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <span class="eyebrow">Let's Talk</span>
+  <h2>Planning a birthday or engagement?</h2>
+  <p>Send your date, venue, and occasion — we'll reply within a day with design ideas and pricing.</p>
+  <a href="https://wa.me/910000000000?text=Hi%2C%20I%20want%20to%20enquire%20about%20event%20decoration" class="btn btn-solid" target="_blank" rel="noopener">Message on WhatsApp</a>
+</section>
+
+<footer>
+  © 2026 AR Event · Built for demo purposes · <span>Jarud, Maharashtra</span>
+</footer>
+
+<a href="https://wa.me/910000000000" class="float-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.2 7c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5.1-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.3.8.9-3.2-.2-.3C4 14.6 3.6 13.3 3.6 12c0-4.6 3.8-8.4 8.4-8.4s8.4 3.8 8.4 8.4-3.8 8.4-8.4 8.4z"/></svg>
+</a>
+
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.g-item');
+  filterBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      filterBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      items.forEach(item=>{
+        item.style.display = (f==='all' || item.dataset.cat===f) ? '' : 'none';
+      });
+    });
+  });
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxVideo = document.getElementById('lightboxVideo');
+
+  function closeLightbox(){
+    lightbox.classList.remove('active');
+    lightboxVideo.pause();
+    lightboxVideo.src = '';
+    lightboxVideo.style.display = 'none';
+    lightboxImg.style.display = '';
+  }
+
+  document.querySelectorAll('.g-item:not(.g-video) img').forEach(img=>{
+    img.addEventListener('click', ()=>{
+      lightboxImg.src = img.src.replace('/500/','/1200/').replace('/800/','/1400/');
+      lightboxImg.style.display = '';
+      lightboxVideo.style.display = 'none';
+      lightbox.classList.add('active');
+    });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) closeLightbox(); });
+
+  document.querySelectorAll('.g-item.g-video').forEach(card=>{
+    const vid = card.querySelector('video');
+    card.addEventListener('mouseenter', ()=> vid.play().catch(()=>{}));
+    card.addEventListener('mouseleave', ()=> { vid.pause(); vid.currentTime = 0; });
+    card.addEventListener('click', ()=>{
+      lightboxVideo.src = card.dataset.video;
+      lightboxVideo.style.display = '';
+      lightboxImg.style.display = 'none';
+      lightbox.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.g-item.g-external').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      window.open(card.dataset.link, '_blank', 'noopener');
+    });
+  });
+
+  window.addEventListener('scroll', ()=>{
+    const h = document.getElementById('siteHeader');
+    h.style.background = window.scrollY > 60
+      ? 'rgba(20,35,31,0.96)'
+      : 'linear-gradient(180deg, rgba(20,35,31,0.92), rgba(20,35,31,0))';
+  });
+</script>
+
+</body>
+</html>
